@@ -1,0 +1,220 @@
+/* The site uses system fonts so that the résumé also works offline. */
+:root {
+  --ink: #142f32;
+  --green: #126253;
+  --muted: #455b60;
+  --paper: #faf9f4;
+  --mint: #e5f2ea;
+  --accent: #c95a2d;
+  --line: #d9e2df;
+  --serif: Georgia, "Times New Roman", serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-padding-top: 6.5rem; }
+body, h1, h2, h3, p, ul, ol { margin: 0; }
+body {
+  background: white;
+  color: var(--ink);
+  font: 1rem/1.6 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+.wrap { width: min(88%, 1100px); margin-inline: auto; }
+a { text-decoration: none; color: var(--green); }
+a:hover { text-decoration: underline; text-underline-offset: 0.24em; }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+ul, ol { list-style: none; padding: 0; }
+svg {
+  flex: none;
+  width: 1.18em;
+  height: 1.18em;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+.skip { position: absolute; left: 1rem; top: -6rem; padding: 0.5rem; background: white; }
+.skip:focus { top: 1rem; z-index: 5; }
+
+/* Flex keeps the logo, navigation and CV link on the same line. */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+.bar, nav, .download, .contact, .contact > *, h2, .tags, .menu-link, .footer-content {
+  display: flex;
+  align-items: center;
+}
+.bar { min-height: 5rem; justify-content: space-between; gap: 1rem; }
+.initials { font: bold 2rem var(--serif); letter-spacing: -0.07em; color: var(--ink); }
+.initials span { color: var(--accent); }
+.initials:hover, .download:hover { text-decoration: none; }
+nav { gap: clamp(1rem, 2.5vw, 2.15rem); }
+nav a, .download, .menu-link, footer { font-size: 0.94rem; font-weight: 600; }
+nav a { color: var(--muted); padding-block: 0.65rem; }
+nav a:hover, nav a:focus-visible { color: var(--green); }
+.download {
+  color: white;
+  background-color: var(--green);
+  padding: 0.65rem 1.12rem;
+  gap: 0.55rem;
+  border-radius: 0.55rem;
+}
+.download:hover { background-color: var(--ink); }
+
+/* The portrait uses the original photo, framed to keep its printed label out of view. */
+#about { background: var(--paper); border-bottom: 1px solid var(--line); }
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 29%;
+  align-items: center;
+  gap: 5%;
+  padding-block: clamp(3rem, 5.3vw, 4.7rem);
+}
+.eyebrow, time {
+  font-size: 0.79rem;
+  font-weight: 700;
+  color: var(--green);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.eyebrow { display: flex; gap: 0.8rem; align-items: center; letter-spacing: 0.16em; }
+.eyebrow::before { content: ""; width: 2.3rem; height: 3px; background-color: var(--accent); }
+h1 { font: 500 clamp(3.2rem, 6.75vw, 5.95rem)/1.06 var(--serif); letter-spacing: -0.055em; margin: 0.95rem 0 1.25rem; }
+h1 em { color: var(--green); }
+#objective { max-width: 59ch; font-size: clamp(1.04rem, 1.38vw, 1.19rem); line-height: 1.65; color: var(--muted); }
+.contact { gap: 0.85rem 1.65rem; flex-wrap: wrap; margin-top: 1.8rem; font-size: 0.96rem; }
+.contact > * { gap: 0.55rem; min-width: 0; overflow-wrap: anywhere; }
+.contact svg { color: var(--green); }
+.contact a { font-weight: 600; }
+.portrait {
+  position: relative;
+  justify-self: center;
+  width: min(85%, 258px);
+  aspect-ratio: 1;
+}
+.crop {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 50%;
+  box-shadow: 10px 11px 0 #badaca;
+  border: 2px solid var(--ink);
+  background: white;
+}
+#profile-img { display: block; width: 100%; height: auto; transform: scale(1.135); transform-origin: 50% 46%; clip-path: inset(6% 7% 16% 7%); }
+.rays { position: absolute; top: -4%; right: -10%; width: 22%; height: 22%; stroke-width: 5; color: var(--accent); }
+
+/* Education and skills share a row on wide screens. */
+.resume-grid {
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  gap: 8%;
+  padding-block: 3.2rem;
+}
+h2 { gap: 0.7rem; font: bold 2.12rem/1.18 var(--serif); letter-spacing: -0.035em; margin-bottom: 1.65rem; }
+h2 svg { color: var(--green); width: 0.85em; height: 0.85em; stroke-width: 1.65; }
+h3 { font-size: 1.1rem; line-height: 1.35; letter-spacing: -0.02em; margin-bottom: 0.3rem; }
+article p, .timeline p, #references p { color: var(--muted); }
+.timeline { padding-left: 0.55rem; }
+.timeline li { position: relative; padding-left: 1.65rem; }
+.timeline li:not(:last-child) { padding-bottom: 1.6rem; }
+.timeline li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 0.65rem;
+  left: 0;
+  height: 100%;
+  border-left: 1px solid #b5cfc5;
+}
+.timeline li::after {
+  content: "";
+  position: absolute;
+  top: 0.34rem;
+  left: -0.32rem;
+  width: 0.6rem;
+  height: 0.6rem;
+  background: white;
+  border: 1.5px solid var(--green);
+  border-radius: 50%;
+}
+.timeline li:nth-child(-n+2)::after { background: var(--green); }
+time { display: block; margin-bottom: 0.28rem; }
+.tags { gap: 0.6rem; flex-wrap: wrap; }
+.tags li { border-radius: 2rem; padding: 0.44rem 1rem; background: var(--mint); color: #174d43; font-weight: 600; font-size: 0.94rem; }
+#project { margin-top: 2.7rem; }
+.work { background: var(--paper); border-left: 3px solid var(--accent); padding: 1.3rem 1.5rem; }
+.work h3 { font-size: 1.2rem; margin-bottom: 0.55rem; }
+.menu-link { width: fit-content; gap: 0.35rem; margin-top: 0.8rem; }
+.menu-link svg { width: 1rem; }
+#activities, #references { border-top: 1px solid var(--line); padding-block: 2.4rem; }
+.highlights { display: grid; grid-template-columns: 1.12fr 1fr; gap: 8%; }
+#references h2 { font-size: 1.6rem; margin-bottom: 0.65rem; }
+footer { background: var(--ink); color: white; }
+.footer-content { justify-content: space-between; padding-block: 1.5rem; }
+footer a { color: white; }
+
+/* Use two navigation rows on phones so the links never cover the résumé. */
+@media (max-width: 840px) {
+  html { scroll-padding-top: 8rem; }
+  .bar { flex-wrap: wrap; gap: 0; padding-top: 0.65rem; }
+  nav { order: 3; width: 100%; justify-content: space-between; gap: 0.35rem; }
+  nav a { font-size: clamp(0.78rem, 2.85vw, 0.94rem); }
+  .download { padding: 0.52rem 0.85rem; font-size: 0.87rem; }
+  .resume-grid, .highlights { grid-template-columns: 1fr; gap: 2.4rem; }
+  .hero { grid-template-columns: 1fr 30%; gap: 4%; }
+  .portrait { width: 93%; }
+  .highlights { gap: 1.5rem; }
+}
+@media (max-width: 650px) {
+  .hero { grid-template-columns: 1fr; gap: 2rem; text-align: center; padding-block: 2.3rem; }
+  .portrait { grid-row: 1; width: 9.75rem; }
+  .eyebrow, .contact { justify-content: center; }
+  .eyebrow::before { display: none; }
+  h1 { font-size: clamp(2.55rem, 11.5vw, 3.85rem); margin: 0.6rem 0 0.95rem; }
+  .contact { flex-direction: column; font-size: 0.92rem; gap: 0.72rem; margin-top: 1.45rem; }
+  .resume-grid { padding-block: 2.3rem; }
+  h2 { font-size: 1.8rem; margin-bottom: 1.3rem; }
+  .work { padding: 1.2rem; }
+}
+@media (max-width: 370px) {
+  .wrap { width: 93%; }
+  .tags li { padding-inline: 0.85rem; }
+  nav { flex-wrap: wrap; justify-content: space-evenly; gap: 0 0.45rem; }
+  nav a { font-size: 0.75rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .download { transition: background-color 160ms; }
+}
+
+/* A page-sized layout for printing the online résumé. */
+@page { size: A4; margin: 15mm; }
+@media print {
+  html { font-size: 13px; }
+  body { print-color-adjust: exact; }
+  .wrap { width: 100%; }
+  .site-header, .rays, .skip, footer, .menu-link { display: none; }
+  #about { background: white; border-color: var(--green); }
+  .hero { grid-template-columns: 1fr 115px; gap: 1.6rem; padding: 0 0 1.7rem; text-align: left; }
+  .portrait { grid-row: auto; width: 110px; }
+  .crop { box-shadow: none; border-width: 1px; }
+  .eyebrow, .contact { justify-content: flex-start; }
+  .contact { flex-direction: row; margin-top: 1rem; }
+  h1 { font-size: 3.5rem; margin: 0.4rem 0 0.7rem; }
+  h2 { font-size: 1.8rem; margin-bottom: 1.1rem; }
+  #objective { font-size: 1.08rem; line-height: 1.45; max-width: none; }
+  .resume-grid { display: block; padding-block: 1.4rem; }
+  .timeline li { padding-left: 1.5rem; }
+  .timeline li:not(:last-child) { padding-bottom: 0.95rem; }
+  time { float: right; }
+  h3 { margin-bottom: 0.1rem; }
+  #skills, #project { margin-top: 1.4rem; }
+  .work { padding: 0.9rem 1.2rem; }
+  #activities, #references { padding-block: 1.25rem; }
+  .highlights { grid-template-columns: 1.15fr 1fr; gap: 1.5rem; }
+  article, section { break-inside: avoid; }
+}
